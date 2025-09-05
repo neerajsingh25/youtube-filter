@@ -1,0 +1,23 @@
+{
+  "name": "Youtube Filter",
+  "version": "1.0.0",
+  "description": "Filter YouTube videos by keywords - hide unwanted content",
+  "manifest_version": 3,
+  "author": "Neeraj Singh",
+  "action": {
+    "default_popup": "index.html",
+    "default_title": "YouTube Video Filter"
+  },
+  "content_scripts": [
+    {
+      "js": ["index.js"],
+      "matches": ["https://*.youtube.com/*", "http://*.youtube.com/*"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "permissions": ["storage", "tabs", "activeTab", "scripting"],
+  "host_permissions": ["https://*.youtube.com/*", "http://*.youtube.com/*"]
+}
